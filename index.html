@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralScan AI | Unified Intelligence Profiling</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Facade Screen -->
+        <section id="facade" class="screen active">
+            <div class="glass-container">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <h1>NeuralScan<span>AI</span></h1>
+                </div>
+                <h2>Next-Gen Cognitive Analysis</h2>
+                <p>Welcome to the most advanced AI-driven personality and IQ profiling system. Utilizing deep-layer neural mapping, we provide insights beyond standard psychometrics.</p>
+                <div class="input-group">
+                    <label>Enter Full Name to Begin Scan</label>
+                    <input type="text" id="user-name" placeholder="Full Legal Name">
+                </div>
+                <button id="start-btn" class="primary-btn">Initialize Deep Scan</button>
+            </div>
+            <div class="footer-text">Protected by AES-512 Quantum Encryption</div>
+        </section>
+
+        <!-- Loading Screen -->
+        <section id="loading-screen" class="screen">
+            <div class="glass-container text-center">
+                <h3>Analyzing Neural Pathways...</h3>
+                <div class="progress-wrapper">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <p id="loading-status">Connecting to Central Intelligence Node...</p>
+                <div class="neural-nodes" id="neural-nodes"></div>
+            </div>
+        </section>
+
+        <!-- Annoyance Step: The "No" Button -->
+        <section id="choice-screen" class="screen">
+            <div class="glass-container text-center">
+                <h3>High Intelligence Detected</h3>
+                <p>The system has detected a potential cognitive anomaly. Do you agree to upload your brain-waves to our public database for "Science"?</p>
+                <div class="button-group">
+                    <button id="yes-btn" class="secondary-btn">Yes, I agree</button>
+                    <button id="no-btn" class="danger-btn">Absolutely Not</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Reveal -->
+        <section id="reveal-screen" class="screen">
+            <div class="reveal-content">
+                <h1 class="flash-text">RESULT FOUND!</h1>
+                <div class="image-wrapper">
+                    <img src="sujay.png" alt="Sujay" id="target-image">
+                    <div class="mock-text top">SUJAY IS GAY</div>
+                    <div class="mock-text bottom">CONFIRMED BY AI</div>
+                </div>
+                <div class="rainbow-border"></div>
+                <div class="celebration">
+                    <span>🌈</span><span>🔥</span><span>💀</span><span>🤡</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

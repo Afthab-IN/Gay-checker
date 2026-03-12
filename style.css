@@ -1,0 +1,343 @@
+:root {
+    --primary: #00f2ff;
+    --secondary: #7000ff;
+    --bg: #050505;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --danger: #ff0055;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+.glass-container {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    border-radius: 24px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    animation: pulse 2s infinite;
+}
+
+.logo h1 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+p {
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+.primary-btn, .secondary-btn, .danger-btn {
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.primary-btn {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: black;
+    width: 100%;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 242, 255, 0.3);
+}
+
+.secondary-btn {
+    background: white;
+    color: black;
+}
+
+.danger-btn {
+    background: var(--danger);
+    color: white;
+    position: relative;
+}
+
+.text-center { text-align: center; }
+
+/* Loading Bar */
+.progress-wrapper {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    margin: 2rem 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+    transition: width 0.1s linear;
+}
+
+#loading-status {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-family: monospace;
+}
+
+/* Choice styling */
+.button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* Reveal Styling - The Fun Part */
+#reveal-screen {
+    background: black;
+    overflow: hidden;
+}
+
+.reveal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: shake 0.1s infinite;
+}
+
+.image-wrapper {
+    position: relative;
+    border: 10px solid #fff;
+    border-radius: 20px;
+    padding: 10px;
+    background: white;
+    box-shadow: 0 0 100px rgba(255, 0, 255, 0.8);
+    transform: scale(1.2);
+}
+
+#target-image {
+    max-width: 400px;
+    border-radius: 10px;
+    display: block;
+}
+
+.mock-text {
+    position: absolute;
+    width: 120%;
+    left: -10%;
+    text-align: center;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 5px 5px 0 #ff00ff, 10px 10px 0 #00ffff;
+    -webkit-text-stroke: 2px black;
+    z-index: 10;
+}
+
+.mock-text.top {
+    top: -60px;
+    animation: float 2s infinite ease-in-out;
+}
+
+.mock-text.bottom {
+    bottom: -60px;
+    font-size: 3rem;
+    animation: float 2.5s infinite ease-in-out reverse;
+}
+
+.rainbow-border {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 20px solid transparent;
+    border-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet) 1;
+    animation: border-rotate 2s linear infinite;
+    pointer-events: none;
+}
+
+.celebration {
+    font-size: 5rem;
+    margin-top: 5rem;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 30px var(--primary); }
+    100% { opacity: 0.5; transform: scale(1); }
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes border-rotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .glass-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .mock-text {
+        font-size: 2rem;
+    }
+
+    .mock-text.top {
+        top: -40px;
+    }
+
+    .mock-text.bottom {
+        bottom: -40px;
+        font-size: 1.5rem;
+    }
+
+    #target-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .image-wrapper {
+        transform: scale(1);
+        width: 90%;
+    }
+
+    .celebration {
+        font-size: 3rem;
+    }
+}
+
+.footer-text {
+    position: absolute;
+    bottom: 2rem;
+    color: #333;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
